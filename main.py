@@ -1,0 +1,14 @@
+# Задача 2 из урока 2.6
+# Чтобы запустить код нужно установить только два пакета: selenium и webdriver-manager
+# Установить можно либо из requirements.txt (см. README.md) или командой pip isntall selenium webdriver_manager
+
+from selenium import webdriver
+from selenium.webdriver.chrome.service import Service 
+from webdriver_manager.chrome import ChromeDriverManager
+from selenium.webdriver.support.ui import WebDriverWait
+from selenium.webdriver.support import expected_conditions as EC
+from selenium.webdriver.common.by import By
+
+# Класс Service автоматически открывает/закрывает драйвер; executable_path - путь к драйверу, возвращаемый методом install() класса ChromeDriverManager из webdriver-manager
+service = Service(executable_path=ChromeDriverManager().install())
+driver = webdriver.Chrome(service=service) # Указываем в параметре service управляющий класс Service
